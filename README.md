@@ -1,0 +1,43 @@
+# Çarpım Dövüşü
+
+*Multiplication-table fighting game for two players on touch boards.*
+
+[BacakOS](https://github.com/ortancasamuray/BacakOS) dokunmatik tahtaları (1920×1080 / 4K)
+için iki kişilik, bölünmüş ekran eğitsel oyun. Sol yarı 1. oyuncunun (mavi),
+sağ yarı 2. oyuncunun (turuncu); iki oyuncu aynı anda kendi yarısına dokunur.
+
+Doğru cevaba ilk dokunan oyuncunun karakteri saldırır. Çarpım tablosu soruları zorluğa göre seçilir; iki tur alan maçı kazanır.
+
+- Kolay, Orta ve Usta zorluk
+- Blok, süper göstergesi ve ÖZEL saldırı
+- Doğru cevaplara sesli övgü ve anonslar
+- MENÜ ekranın altında ortada (iki kez dokunma); düğmeler kenarlarda
+- Çoklu dokunma: her parmak kendi yarısına yönlendirilir
+
+## Kurulum
+
+BacakOS ve Anadolu Panteri deposunu kullanan sistemlerde:
+
+```sh
+sudo apt install cto
+```
+
+ya da Küme uygulama mağazasında **Anadolu Panteri** rafından.
+
+## Derleme
+
+Rust (2021) gerekir. Çizim CPU'da yapılır (`winit` + `softbuffer` + `tiny-skia`
++ `fontdue`), ses `rodio` ile; GPU sürücüsü ya da oyun motoru gerekmez. Yazı
+için sistemde DejaVu Sans Bold (`fonts-dejavu-core`) bulunmalıdır.
+
+```sh
+cargo run --release          # çalıştır
+cargo test --release         # testler
+cargo deb                    # Debian paketi (cargo-deb)
+```
+
+Tasarım, durum makinesi, modüller ve kurallar: [TASARIM.md](TASARIM.md).
+
+## Lisans
+
+İsteğe bağlı olarak [MIT](LICENSE-MIT) ya da [Apache 2.0](LICENSE-APACHE).
