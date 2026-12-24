@@ -47,6 +47,7 @@ pub struct Layout {
     pub special: [Rect; 2],
     pub menu_modes: [Rect; 3],
     pub quit: Rect,
+    pub about: Rect,
     pub pause: Rect,
     pub mute: Rect,
     pub over_buttons: [Rect; 2],
@@ -109,8 +110,9 @@ impl Layout {
             answers,
             special,
             menu_modes,
-            quit: Rect::new(w / 2.0 + 15.0 * s, h - 104.0 * s, 280.0 * s, 84.0 * s),
-            mute: Rect::new(w / 2.0 - 295.0 * s, h - 104.0 * s, 280.0 * s, 84.0 * s),
+            about: Rect::new(w / 2.0 - 140.0 * s, h - 104.0 * s, 280.0 * s, 84.0 * s),
+            quit: Rect::new(w / 2.0 + 170.0 * s, h - 104.0 * s, 280.0 * s, 84.0 * s),
+            mute: Rect::new(w / 2.0 - 450.0 * s, h - 104.0 * s, 280.0 * s, 84.0 * s),
             pause: Rect::new(w / 2.0 - 88.0 * s, h - 84.0 * s, 176.0 * s, 64.0 * s),
             over_buttons: [Rect::new(w / 2.0 - bw - 30.0 * s, h - bh - 50.0 * s, bw, bh), Rect::new(w / 2.0 + 30.0 * s, h - bh - 50.0 * s, bw, bh)],
             fighter_x: [w * 0.22, w * 0.78],
@@ -187,6 +189,9 @@ fn draw_menu(c: &mut Canvas, g: &Game) {
     c.rrect(m.x, m.y, m.w, m.h, 20.0 * s, if on { hexa(0x2ECC71, 0.35) } else { hexa(0xFFFFFF, 0.12) });
     c.rrect_stroke(m.x, m.y, m.w, m.h, 20.0 * s, 3.0 * s, hexa(0xFFFFFF, 0.7));
     c.text(if on { "SES: AÇIK" } else { "SES: KAPALI" }, m.cx(), m.cy(), 38.0 * s, hex(WHITE), Align::Center);
+    if g.about {
+        crate::hakkinda::ciz(c, l.w, l.h, s);
+    }
 }
 
 fn draw_menu_static(c: &mut Canvas, l: Layout) {
@@ -200,6 +205,10 @@ fn draw_menu_static(c: &mut Canvas, l: Layout) {
     c.rrect(q.x, q.y, q.w, q.h, 20.0 * s, hexa(0xFFFFFF, 0.12));
     c.rrect_stroke(q.x, q.y, q.w, q.h, 20.0 * s, 3.0 * s, hexa(0xFFFFFF, 0.7));
     c.text("ÇIKIŞ", q.cx(), q.cy(), 40.0 * s, hex(WHITE), Align::Center);
+    let a = l.about;
+    c.rrect(a.x, a.y, a.w, a.h, 20.0 * s, hexa(0xFFFFFF, 0.12));
+    c.rrect_stroke(a.x, a.y, a.w, a.h, 20.0 * s, 3.0 * s, hexa(0xFFFFFF, 0.7));
+    c.text("HAKKINDA", a.cx(), a.cy(), 38.0 * s, hex(WHITE), Align::Center);
 
     let lines = [
         "Sol yarı 1. oyuncunun, sağ yarı 2. oyuncunun.  Doğru cevaba ilk dokunan saldırır!",

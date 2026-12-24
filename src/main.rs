@@ -19,6 +19,7 @@
 
 mod combat;
 mod game;
+mod hakkinda;
 mod input;
 mod math_engine;
 mod render;
@@ -105,6 +106,10 @@ impl App {
 
     fn key(&mut self, code: KeyCode, el: &ActiveEventLoop) {
         let g = &mut self.game;
+        // Hakkında kartı açıkken arkadaki menü çalışmaz.
+        if g.about && !matches!(code, KeyCode::Escape | KeyCode::F11) {
+            return;
+        }
         match code {
             KeyCode::Escape => {
                 if g.escape() {
@@ -340,6 +345,9 @@ fn preview(dir: &str) -> Result<(), String> {
         eprintln!("çizim {:.2} ms/kare, kopya {:.2} ms/kare", (t1 - t0).as_secs_f64() * 1000.0 / 60.0, t1.elapsed().as_secs_f64() * 1000.0 / 60.0);
     }
     save(&g, "01-menu")?;
+    g.about = true;
+    save(&g, "00-hakkinda")?;
+    g.about = false;
     g.start_match(math_engine::Difficulty::Orta);
     step(&mut g, 0.4);
     save(&g, "02-tur-basi")?;

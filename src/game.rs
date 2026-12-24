@@ -100,6 +100,8 @@ pub struct Game {
     pub pause_armed: f32,
     pub layout: Layout,
     pub quit: bool,
+    /// Menüde Hakkında kartı açık.
+    pub about: bool,
     /// Çalınması istenen sesler; ana döngü her karede boşaltır.
     pub cues: Vec<Cue>,
     /// Menüdeki SES düğmesi.
@@ -132,6 +134,7 @@ impl Game {
             pause_armed: 0.0,
             layout,
             quit: false,
+            about: false,
             cues: Vec::new(),
             sound_on: true,
             seed,
@@ -253,6 +256,18 @@ impl Game {
         }
         match self.state {
             State::Menu => {
+                if self.about {
+                    if crate::hakkinda::kapat(l.w, l.h, l.s).contains(x, y) {
+                        self.about = false;
+                        self.sfx(Sfx::Tap);
+                    }
+                    return;
+                }
+                if l.about.contains(x, y) {
+                    self.about = true;
+                    self.sfx(Sfx::Tap);
+                    return;
+                }
                 if l.quit.contains(x, y) {
                     self.quit = true;
                     return;
@@ -300,6 +315,10 @@ impl Game {
 
     /// Esc: menüde çıkış, oyunda menüye dönüş. Çıkılacaksa `true`.
     pub fn escape(&mut self) -> bool {
+        if self.about {
+            self.about = false;
+            return false;
+        }
         if self.state == State::Menu {
             self.quit = true;
             true
